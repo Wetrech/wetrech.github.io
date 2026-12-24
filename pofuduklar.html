@@ -38,7 +38,7 @@ a.b:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p class="small">Wetrech Studio · <a id="g" href="https://wetrech.github.io/pofuduklar-gizlilik/">Gizlilik</a></p>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search), k=(q.get('k')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,30);
+  var q=new URLSearchParams(location.search), k=(q.get('k')||[q.get('utm_source'),q.get('utm_content')].filter(Boolean).join('-')).replace(/[^a-z0-9_-]/gi,'').slice(0,40);
   var ua=navigator.userAgent, $=function(i){return document.getElementById(i)};
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
   if(k) $('and').href+='&referrer='+encodeURIComponent('utm_source='+k+'&utm_medium=social');
